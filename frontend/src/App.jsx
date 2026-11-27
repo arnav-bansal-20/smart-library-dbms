@@ -142,7 +142,7 @@ function AppContent() {
   const isAllowed = canAccessTab(user, activeTab);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950/60 text-slate-100 flex flex-col">
+    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
       <Navbar activeTab={activeTab} setActiveTab={(tab) => navigateTo(tab)} />
 
       <main className="flex-1">

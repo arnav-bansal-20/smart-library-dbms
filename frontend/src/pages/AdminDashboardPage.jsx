@@ -239,26 +239,26 @@ export default function AdminDashboardPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-fade-in">
-      {/* Deep Dark-Mode Hero Banner + Live Controls */}
-      <div className="bg-gradient-to-r from-indigo-950 via-violet-900/90 to-slate-900 border border-indigo-500/30 rounded-3xl p-6 sm:p-8 text-white shadow-2xl mb-6">
+      {/* Hero Banner + Live Controls */}
+      <div className="bg-gradient-to-r from-indigo-600 via-violet-600 to-purple-700 rounded-3xl p-6 sm:p-8 text-white shadow-lg mb-6">
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
           <div>
-            <div className="inline-flex items-center space-x-2 bg-violet-500/20 border border-violet-400/30 text-violet-200 px-3 py-1 rounded-full text-xs font-bold mb-2">
+            <div className="inline-flex items-center space-x-2 bg-white/15 border border-white/25 text-white px-3 py-1 rounded-full text-xs font-bold mb-2">
               <span>👑 System Administrator Portal</span>
             </div>
             <h1 className="text-3xl font-extrabold tracking-tight text-white">System & Database Analytics</h1>
-            <p className="text-xs text-slate-300 mt-1">
+            <p className="text-xs text-indigo-100 mt-1">
               Real-time overview of library inventory, circulation, fines, and reader engagement.
             </p>
           </div>
 
           <div className="flex items-center gap-3">
-            <label className="inline-flex items-center gap-2 text-xs font-semibold text-slate-200 bg-slate-900/70 border border-slate-700 px-3 py-2 rounded-xl cursor-pointer select-none">
+            <label className="inline-flex items-center gap-2 text-xs font-semibold text-white bg-white/15 border border-white/25 px-3 py-2 rounded-xl cursor-pointer select-none">
               <input
                 type="checkbox"
                 checked={autoRefresh}
                 onChange={(e) => setAutoRefresh(e.target.checked)}
-                className="rounded text-violet-500 focus:ring-violet-400"
+                className="rounded text-indigo-600 focus:ring-white"
               />
               <span>Auto-refresh (15s)</span>
             </label>
@@ -266,7 +266,7 @@ export default function AdminDashboardPage() {
             <button
               onClick={() => loadDashboard(true)}
               disabled={refreshing}
-              className="px-4 py-2 bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold rounded-xl shadow-md transition-all"
+              className="px-4 py-2 bg-white text-indigo-700 hover:bg-indigo-50 text-xs font-bold rounded-xl shadow-sm transition-all"
             >
               {refreshing ? 'Refreshing...' : '↻ Refresh Now'}
             </button>
@@ -275,41 +275,41 @@ export default function AdminDashboardPage() {
       </div>
 
       {lastUpdated && (
-        <div className="text-[11px] text-slate-400 font-semibold mb-4 text-right">
+        <div className="text-[11px] text-slate-500 font-semibold mb-4 text-right">
           Last synced: {lastUpdated} · {stats?.total_reviews || 0} reader reviews · {stats?.total_searches || 0} searches logged
         </div>
       )}
 
-      {/* Deep Jewel-Toned KPI Cards Grid */}
+      {/* Light-Mode KPI Cards Grid */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-        <div className="bg-gradient-to-br from-blue-950/90 to-slate-900 border border-blue-500/30 rounded-2xl p-5 shadow-lg">
-          <span className="text-xs font-bold text-blue-300 uppercase tracking-wider block mb-1">Catalog Inventory</span>
-          <span className="text-3xl font-extrabold text-white">{stats?.total_books}</span>
-          <span className="text-xs text-slate-300 block mt-1">
+        <div className="bg-white border border-slate-200 rounded-2xl p-5 card-shadow">
+          <span className="text-xs font-bold text-blue-600 uppercase tracking-wider block mb-1">Catalog Inventory</span>
+          <span className="text-3xl font-extrabold text-slate-900">{stats?.total_books}</span>
+          <span className="text-xs text-slate-500 block mt-1">
             {stats?.available_copies} / {stats?.total_inventory_copies} copies on shelf
           </span>
         </div>
 
-        <div className="bg-gradient-to-br from-violet-950/90 to-slate-900 border border-violet-500/30 rounded-2xl p-5 shadow-lg">
-          <span className="text-xs font-bold text-violet-300 uppercase tracking-wider block mb-1">Active Loans</span>
-          <span className="text-3xl font-extrabold text-white">{stats?.active_loans}</span>
-          <span className="text-xs text-violet-300 font-semibold block mt-1">
+        <div className="bg-white border border-slate-200 rounded-2xl p-5 card-shadow">
+          <span className="text-xs font-bold text-violet-600 uppercase tracking-wider block mb-1">Active Loans</span>
+          <span className="text-3xl font-extrabold text-slate-900">{stats?.active_loans}</span>
+          <span className="text-xs text-violet-600 font-semibold block mt-1">
             {utilizationPct}% of copies checked out
           </span>
         </div>
 
-        <div className="bg-gradient-to-br from-rose-950/90 to-slate-900 border border-rose-500/30 rounded-2xl p-5 shadow-lg">
-          <span className="text-xs font-bold text-rose-300 uppercase tracking-wider block mb-1">Overdue Loans</span>
-          <span className="text-3xl font-extrabold text-white">{stats?.overdue_loans}</span>
-          <span className="text-xs text-rose-300 font-semibold block mt-1">
+        <div className="bg-white border border-slate-200 rounded-2xl p-5 card-shadow">
+          <span className="text-xs font-bold text-rose-600 uppercase tracking-wider block mb-1">Overdue Loans</span>
+          <span className="text-3xl font-extrabold text-slate-900">{stats?.overdue_loans}</span>
+          <span className="text-xs text-rose-600 font-semibold block mt-1">
             {stats?.overdue_loans > 0 ? 'Accruing Rs. 2.00 / day fine' : 'No overdue items'}
           </span>
         </div>
 
-        <div className="bg-gradient-to-br from-emerald-950/90 to-slate-900 border border-emerald-500/30 rounded-2xl p-5 shadow-lg">
-          <span className="text-xs font-bold text-emerald-300 uppercase tracking-wider block mb-1">Fines Collected</span>
-          <span className="text-3xl font-extrabold text-white">Rs. {stats?.total_fines_collected?.toFixed(2)}</span>
-          <span className="text-xs text-emerald-300 block mt-1">
+        <div className="bg-white border border-slate-200 rounded-2xl p-5 card-shadow">
+          <span className="text-xs font-bold text-emerald-600 uppercase tracking-wider block mb-1">Fines Collected</span>
+          <span className="text-3xl font-extrabold text-slate-900">Rs. {stats?.total_fines_collected?.toFixed(2)}</span>
+          <span className="text-xs text-emerald-600 block mt-1">
             Rs. {stats?.total_fines_pending?.toFixed(2)} pending ({fineRecoveryPct}% recovered)
           </span>
         </div>
@@ -318,26 +318,26 @@ export default function AdminDashboardPage() {
       {/* Reservation & Waitlist Statistics Row */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
         <div className="bg-white rounded-2xl border border-slate-200 p-4 card-shadow">
-          <span className="text-[11px] font-bold text-indigo-400 uppercase tracking-wider block">Waitlist Queue</span>
-          <span className="text-2xl font-extrabold text-white">{stats?.reservation_stats?.waiting ?? 0}</span>
-          <span className="text-[11px] text-slate-400 block">Waiting for copies</span>
+          <span className="text-[11px] font-bold text-indigo-600 uppercase tracking-wider block">Waitlist Queue</span>
+          <span className="text-2xl font-extrabold text-slate-900">{stats?.reservation_stats?.waiting ?? 0}</span>
+          <span className="text-[11px] text-slate-500 block">Waiting for copies</span>
         </div>
         <div className="bg-white rounded-2xl border border-slate-200 p-4 card-shadow">
-          <span className="text-[11px] font-bold text-emerald-400 uppercase tracking-wider block">Ready for Pickup</span>
-          <span className="text-2xl font-extrabold text-white">{stats?.reservation_stats?.ready ?? 0}</span>
-          <span className="text-[11px] text-slate-400 block">48-hour hold active</span>
+          <span className="text-[11px] font-bold text-emerald-600 uppercase tracking-wider block">Ready for Pickup</span>
+          <span className="text-2xl font-extrabold text-slate-900">{stats?.reservation_stats?.ready ?? 0}</span>
+          <span className="text-[11px] text-slate-500 block">48-hour hold active</span>
         </div>
         <div className="bg-white rounded-2xl border border-slate-200 p-4 card-shadow">
-          <span className="text-[11px] font-bold text-purple-400 uppercase tracking-wider block">Fulfilled Holds</span>
-          <span className="text-2xl font-extrabold text-white">{stats?.reservation_stats?.fulfilled ?? 0}</span>
-          <span className="text-[11px] text-slate-400 block">Converted to loans</span>
+          <span className="text-[11px] font-bold text-purple-600 uppercase tracking-wider block">Fulfilled Holds</span>
+          <span className="text-2xl font-extrabold text-slate-900">{stats?.reservation_stats?.fulfilled ?? 0}</span>
+          <span className="text-[11px] text-slate-500 block">Converted to loans</span>
         </div>
         <div className="bg-white rounded-2xl border border-slate-200 p-4 card-shadow">
-          <span className="text-[11px] font-bold text-rose-400 uppercase tracking-wider block">Expired / Cancelled</span>
-          <span className="text-2xl font-extrabold text-white">
+          <span className="text-[11px] font-bold text-rose-600 uppercase tracking-wider block">Expired / Cancelled</span>
+          <span className="text-2xl font-extrabold text-slate-900">
             {(stats?.reservation_stats?.expired ?? 0) + (stats?.reservation_stats?.cancelled ?? 0)}
           </span>
-          <span className="text-[11px] text-slate-400 block">
+          <span className="text-[11px] text-slate-500 block">
             {stats?.reservation_stats?.expired ?? 0} expired · {stats?.reservation_stats?.cancelled ?? 0} cancelled
           </span>
         </div>

@@ -2,139 +2,30 @@
 
 :root {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
   margin: 0;
-  background-color: #090d16;
-  color: #f1f5f9;
+  background-color: #f8fafc;
+  color: #0f172a;
   min-height: 100vh;
 }
 
-/* Dark Mode Surface & Typography Mapping */
-.bg-white {
-  background-color: #111827 !important;
-}
-.bg-white\/85 {
-  background-color: rgba(17, 24, 39, 0.85) !important;
-}
-.bg-slate-50,
-.bg-slate-50\/80 {
-  background-color: #0f172a !important;
-}
-.bg-slate-100 {
-  background-color: #1e293b !important;
-}
-.hover\:bg-slate-50:hover {
-  background-color: #1e293b !important;
-}
-.hover\:bg-slate-100:hover {
-  background-color: #334155 !important;
-}
-
-.border-slate-100,
-.border-slate-200,
-.border-slate-200\/90,
-.border-slate-200\/80,
-.border-slate-300 {
-  border-color: #1f2937 !important;
-}
-.divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
-  border-color: #1f2937 !important;
-}
-
-.text-slate-900,
-.text-slate-800 {
-  color: #f8fafc !important;
-}
-.text-slate-700 {
-  color: #e2e8f0 !important;
-}
-.text-slate-600 {
-  color: #cbd5e1 !important;
-}
-.text-slate-500 {
-  color: #94a3b8 !important;
-}
-.text-slate-400 {
-  color: #64748b !important;
-}
-
-/* Dark-mode translucent tinted badges & alerts (replaces harsh light-mode pastel boxes) */
-.bg-indigo-50, .bg-indigo-100 {
-  background-color: rgba(99, 102, 241, 0.16) !important;
-  color: #a5b4fc !important;
-}
-.bg-emerald-50, .bg-emerald-100 {
-  background-color: rgba(16, 185, 129, 0.16) !important;
-  color: #6ee7b7 !important;
-}
-.bg-rose-50, .bg-rose-100 {
-  background-color: rgba(244, 63, 94, 0.16) !important;
-  color: #fda4af !important;
-}
-.bg-amber-50, .bg-amber-100 {
-  background-color: rgba(245, 158, 11, 0.16) !important;
-  color: #fcd34d !important;
-}
-.bg-purple-50, .bg-purple-100, .bg-purple-50\/50, .bg-purple-50\/70 {
-  background-color: rgba(168, 85, 247, 0.16) !important;
-  color: #d8b4fe !important;
-}
-.text-indigo-700, .text-indigo-600 {
-  color: #a5b4fc !important;
-}
-.text-emerald-800, .text-emerald-700, .text-emerald-600 {
-  color: #6ee7b7 !important;
-}
-.text-rose-800, .text-rose-700, .text-rose-600 {
-  color: #fda4af !important;
-}
-.text-amber-800, .text-amber-700 {
-  color: #fcd34d !important;
-}
-.text-purple-900, .text-purple-700, .text-purple-600 {
-  color: #d8b4fe !important;
-}
-.border-emerald-200 { border-color: rgba(16, 185, 129, 0.3) !important; }
-.border-rose-200 { border-color: rgba(244, 63, 94, 0.3) !important; }
-.border-amber-200 { border-color: rgba(245, 158, 11, 0.3) !important; }
-.border-indigo-200 { border-color: rgba(99, 102, 241, 0.3) !important; }
-.border-purple-200, .border-purple-100 { border-color: rgba(168, 85, 247, 0.25) !important; }
-
-/* Dark Inputs, Selects & Textareas */
-input:not([type="checkbox"]),
-select,
-textarea {
-  background-color: #0b1120 !important;
-  color: #f8fafc !important;
-  border-color: #334155 !important;
-}
-input::placeholder,
-textarea::placeholder {
-  color: #64748b !important;
-}
-
-/* Keep white search input inside dark hero readable in dark mode */
-.bg-white input {
-  background-color: #0f172a !important;
-}
-
-/* Custom dark scrollbars */
+/* Custom light scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0f172a;
+  background: #f1f5f9;
 }
 ::-webkit-scrollbar-thumb {
-  background: #334155;
+  background: #cbd5e1;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #475569;
+  background: #94a3b8;
 }
 
 /* Animations */
@@ -147,14 +38,14 @@ textarea::placeholder {
   animation: fadeIn 0.25s ease-out forwards;
 }
 
-/* Dark elevation shadows */
+/* Light elevation shadows */
 .card-shadow {
-  box-shadow: 0 4px 20px -2px rgb(0 0 0 / 0.45), 0 0 0 1px rgb(255 255 255 / 0.04);
+  box-shadow: 0 4px 20px -2px rgb(15 23 42 / 0.06), 0 0 0 1px rgb(15 23 42 / 0.04);
 }
 .card-shadow-hover {
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .card-shadow-hover:hover {
-  box-shadow: 0 14px 28px -4px rgb(0 0 0 / 0.6), 0 0 0 1px rgb(99 102 241 / 0.35);
+  box-shadow: 0 14px 28px -4px rgb(15 23 42 / 0.1), 0 0 0 1px rgb(99 102 241 / 0.25);
   transform: translateY(-2px);
 }

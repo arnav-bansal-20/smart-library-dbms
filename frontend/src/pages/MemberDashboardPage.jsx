@@ -60,24 +60,24 @@ export default function MemberDashboardPage({ onSelectBook, onNavigate }) {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-fade-in">
-      {/* Dark-Mode Member Header */}
-      <div className="bg-gradient-to-r from-emerald-950 via-teal-900/90 to-slate-900 border border-emerald-500/30 rounded-3xl p-6 sm:p-8 text-white shadow-2xl mb-8">
+      {/* Light-Mode Member Header */}
+      <div className="bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 rounded-3xl p-6 sm:p-8 text-white shadow-lg mb-8">
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
           <div>
-            <div className="inline-flex items-center space-x-2 bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 px-3 py-1 rounded-full text-xs font-bold mb-2">
+            <div className="inline-flex items-center space-x-2 bg-white/15 border border-white/25 text-white px-3 py-1 rounded-full text-xs font-bold mb-2">
               <span>🎓 Member / Student Portal</span>
             </div>
             <h1 className="text-3xl font-extrabold tracking-tight text-white">
               Welcome back, {user?.name}
             </h1>
-            <p className="text-xs text-slate-300 mt-1">
+            <p className="text-xs text-emerald-100 mt-1">
               Member ID #{user?.member_id} · Joined {user?.join_date} · Track your active loans, fines, and personalized picks.
             </p>
           </div>
 
           <button
             onClick={() => onNavigate('catalog')}
-            className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl shadow-md transition-all"
+            className="px-5 py-2.5 bg-white text-emerald-700 hover:bg-emerald-50 text-xs font-bold rounded-xl shadow-sm transition-all"
           >
             🔍 Search Smart Catalog
           </button>
@@ -98,7 +98,7 @@ export default function MemberDashboardPage({ onSelectBook, onNavigate }) {
               </div>
               <button
                 onClick={() => handleDismissNotification(n.id)}
-                className="self-start sm:self-auto px-3 py-1 rounded-lg bg-slate-900/50 hover:bg-slate-900 text-xs font-bold text-slate-200"
+                className="self-start sm:self-auto px-3 py-1 rounded-lg bg-white border border-emerald-200 hover:bg-emerald-100 text-xs font-bold text-emerald-800"
               >
                 Dismiss
               </button>
@@ -107,45 +107,45 @@ export default function MemberDashboardPage({ onSelectBook, onNavigate }) {
         </div>
       )}
 
-      {/* Dark-Mode Member KPI Cards */}
+      {/* Light-Mode Member KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-8">
         <div
           onClick={() => onNavigate('my-loans')}
-          className="bg-gradient-to-br from-indigo-950/90 to-slate-900 border border-indigo-500/30 rounded-2xl p-5 text-white shadow-lg card-shadow-hover cursor-pointer"
+          className="bg-white border border-slate-200 rounded-2xl p-5 card-shadow card-shadow-hover cursor-pointer"
         >
-          <span className="text-xs font-bold text-indigo-300 uppercase tracking-wider block mb-1">Active Loans</span>
+          <span className="text-xs font-bold text-indigo-600 uppercase tracking-wider block mb-1">Active Loans</span>
           <div className="flex items-baseline space-x-2">
-            <span className="text-3xl font-extrabold">{activeLoans.length}</span>
-            <span className="text-xs font-semibold text-slate-300">/ 3 max allowed</span>
+            <span className="text-3xl font-extrabold text-slate-900">{activeLoans.length}</span>
+            <span className="text-xs font-semibold text-slate-500">/ 3 max allowed</span>
           </div>
         </div>
 
         <div
           onClick={() => onNavigate('my-loans')}
-          className={`rounded-2xl p-5 text-white shadow-lg card-shadow-hover cursor-pointer border ${
-            overdueCount > 0 ? 'bg-gradient-to-br from-rose-950/90 to-slate-900 border-rose-500/30' : 'bg-gradient-to-br from-emerald-950/90 to-slate-900 border-emerald-500/30'
+          className={`rounded-2xl p-5 card-shadow card-shadow-hover cursor-pointer border ${
+            overdueCount > 0 ? 'bg-rose-50/70 border-rose-200' : 'bg-white border-slate-200'
           }`}
         >
-          <span className={`text-xs font-bold uppercase tracking-wider block mb-1 ${overdueCount > 0 ? 'text-rose-300' : 'text-emerald-300'}`}>Overdue Books</span>
-          <span className="text-3xl font-extrabold">
+          <span className={`text-xs font-bold uppercase tracking-wider block mb-1 ${overdueCount > 0 ? 'text-rose-600' : 'text-emerald-600'}`}>Overdue Books</span>
+          <span className="text-3xl font-extrabold text-slate-900">
             {overdueCount}
           </span>
-          <span className="text-xs text-slate-300 block mt-1">
+          <span className="text-xs text-slate-500 block mt-1">
             {overdueCount > 0 ? 'Please return to avoid extra Rs. 2/day fines' : 'All returns on track'}
           </span>
         </div>
 
         <div
           onClick={() => onNavigate('my-loans')}
-          className={`rounded-2xl p-5 text-white shadow-lg card-shadow-hover cursor-pointer border ${
-            pendingFineTotal > 0 ? 'bg-gradient-to-br from-amber-950/90 to-slate-900 border-amber-500/30' : 'bg-gradient-to-br from-cyan-950/90 to-slate-900 border-cyan-500/30'
+          className={`rounded-2xl p-5 card-shadow card-shadow-hover cursor-pointer border ${
+            pendingFineTotal > 0 ? 'bg-amber-50/70 border-amber-200' : 'bg-white border-slate-200'
           }`}
         >
-          <span className={`text-xs font-bold uppercase tracking-wider block mb-1 ${pendingFineTotal > 0 ? 'text-amber-300' : 'text-cyan-300'}`}>Pending Fines</span>
-          <span className="text-3xl font-extrabold">
+          <span className={`text-xs font-bold uppercase tracking-wider block mb-1 ${pendingFineTotal > 0 ? 'text-amber-600' : 'text-cyan-600'}`}>Pending Fines</span>
+          <span className="text-3xl font-extrabold text-slate-900">
             Rs. {pendingFineTotal.toFixed(2)}
           </span>
-          <span className="text-xs text-slate-300 block mt-1">
+          <span className="text-xs text-slate-500 block mt-1">
             {pendingFineTotal > 0 ? 'Clear fines before borrowing new books' : 'Zero unpaid fines'}
           </span>
         </div>

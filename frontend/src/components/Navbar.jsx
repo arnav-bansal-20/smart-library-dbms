@@ -162,42 +162,44 @@ export default function Navbar({ activeTab, setActiveTab }) {
                   Sign Out
                 </button>
               </div>
-            ) : (
+            ) : activeTab !== 'auth' ? (
               <button
                 onClick={() => setActiveTab('auth')}
                 className="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 shadow-sm transition-colors"
               >
                 Sign In
               </button>
-            )}
+            ) : null}
 
-            {/* Quick Demo Switcher Dropdown (Essential for lab evaluation) */}
-            <div className="relative group">
-              <button className="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 border border-slate-300">
-                Demo Roles ▾
-              </button>
-              <div className="absolute right-0 mt-1 w-44 bg-white border border-slate-200 rounded-xl shadow-lg p-1.5 hidden group-hover:block z-50 animate-fade-in">
-                <div className="text-[10px] uppercase font-bold text-slate-400 px-2 py-1">Switch Account</div>
-                <button
-                  onClick={() => quickSwitch('admin')}
-                  className="w-full text-left px-2 py-1.5 rounded-lg text-xs font-medium text-slate-700 hover:bg-purple-50 hover:text-purple-700"
-                >
-                  Admin (Root)
+            {/* Quick Demo Switcher Dropdown (hidden on Sign In page) */}
+            {activeTab !== 'auth' && (
+              <div className="relative group">
+                <button className="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 border border-slate-300">
+                  Demo Roles ▾
                 </button>
-                <button
-                  onClick={() => quickSwitch('librarian')}
-                  className="w-full text-left px-2 py-1.5 rounded-lg text-xs font-medium text-slate-700 hover:bg-amber-50 hover:text-amber-800"
-                >
-                  Sarah (Librarian)
-                </button>
-                <button
-                  onClick={() => quickSwitch('member')}
-                  className="w-full text-left px-2 py-1.5 rounded-lg text-xs font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700"
-                >
-                  Aarav (Student)
-                </button>
+                <div className="absolute right-0 mt-1 w-44 bg-white border border-slate-200 rounded-xl shadow-lg p-1.5 hidden group-hover:block z-50 animate-fade-in">
+                  <div className="text-[10px] uppercase font-bold text-slate-400 px-2 py-1">Switch Account</div>
+                  <button
+                    onClick={() => quickSwitch('admin')}
+                    className="w-full text-left px-2 py-1.5 rounded-lg text-xs font-medium text-slate-700 hover:bg-purple-50 hover:text-purple-700 transition-colors"
+                  >
+                    Admin (Root)
+                  </button>
+                  <button
+                    onClick={() => quickSwitch('librarian')}
+                    className="w-full text-left px-2 py-1.5 rounded-lg text-xs font-medium text-slate-700 hover:bg-amber-50 hover:text-amber-800 transition-colors"
+                  >
+                    Sarah (Librarian)
+                  </button>
+                  <button
+                    onClick={() => quickSwitch('member')}
+                    className="w-full text-left px-2 py-1.5 rounded-lg text-xs font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors"
+                  >
+                    Aarav (Student)
+                  </button>
+                </div>
               </div>
-            </div>
+            )}
           </div>
         </div>
       </div>

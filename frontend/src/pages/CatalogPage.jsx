@@ -94,11 +94,11 @@ export default function CatalogPage({ onSelectBook }) {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-fade-in">
-      {/* Deep Dark-Mode Aurora Hero Search Banner */}
-      <div className="relative overflow-hidden bg-gradient-to-r from-indigo-950 via-violet-900/90 to-slate-900 border border-indigo-500/30 rounded-3xl p-7 sm:p-11 text-white shadow-2xl mb-9">
+      {/* Light-Mode Aurora Hero Search Banner */}
+      <div className="relative overflow-hidden bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-700 rounded-3xl p-7 sm:p-11 text-white shadow-lg mb-9">
         {/* Decorative background glows */}
-        <div className="pointer-events-none absolute -top-20 -right-20 w-72 h-72 rounded-full bg-fuchsia-400/30 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 -left-16 w-72 h-72 rounded-full bg-cyan-400/25 blur-3xl" />
+        <div className="pointer-events-none absolute -top-20 -right-20 w-72 h-72 rounded-full bg-white/15 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-24 -left-16 w-72 h-72 rounded-full bg-indigo-300/20 blur-3xl" />
 
         <div className="relative max-w-3xl">
           <div className="inline-flex items-center space-x-2 bg-white/15 border border-white/25 text-white px-3.5 py-1 rounded-full text-xs font-bold mb-4 backdrop-blur-md">
@@ -226,7 +226,7 @@ export default function CatalogPage({ onSelectBook }) {
         <p className="text-sm font-medium text-slate-600">
           Showing <span className="font-extrabold text-slate-900">{books.length}</span> titles
           {isNLPSearch && (
-            <span className="ml-2 px-3 py-1 rounded-full text-xs font-bold bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-sm">
+            <span className="ml-2 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
               Ranked by Relevance
             </span>
           )}

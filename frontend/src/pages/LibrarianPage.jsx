@@ -274,16 +274,16 @@ export default function LibrarianPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-fade-in">
-      <div className="bg-gradient-to-r from-amber-950 via-orange-900/80 to-slate-900 border border-amber-500/30 rounded-3xl p-6 sm:p-8 text-white shadow-2xl mb-8">
+      <div className="bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 rounded-3xl p-6 sm:p-8 text-white shadow-lg mb-8">
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
           <div>
-            <div className="inline-flex items-center space-x-2 bg-amber-500/20 border border-amber-400/30 text-amber-200 px-3 py-1 rounded-full text-xs font-bold mb-2">
+            <div className="inline-flex items-center space-x-2 bg-white/15 border border-white/25 text-white px-3 py-1 rounded-full text-xs font-bold mb-2">
               <span>🛠️ Librarian Console</span>
             </div>
             <h1 className="text-3xl font-extrabold tracking-tight text-white">
               {subTab === 'circulation' ? 'Issue & Return Circulation' : 'Manage Library Catalog'}
             </h1>
-            <p className="text-xs text-slate-300 mt-1">
+            <p className="text-xs text-amber-50 mt-1">
               {subTab === 'circulation'
                 ? 'Manage book borrowing, returns, and overdue fine tracking.'
                 : 'Add new titles, update stock copies, and manage catalog metadata.'}
@@ -291,11 +291,11 @@ export default function LibrarianPage() {
           </div>
 
           {/* Sub-tab Switcher */}
-          <div className="inline-flex bg-slate-900/70 border border-slate-700 rounded-xl p-1 shadow-sm">
+          <div className="inline-flex bg-white/15 border border-white/25 rounded-xl p-1 shadow-sm backdrop-blur-sm">
             <button
               onClick={() => { setSubTab('circulation'); setActionMsg(null); }}
               className={`px-4 py-2 rounded-lg text-xs font-bold transition-colors ${
-                subTab === 'circulation' ? 'bg-amber-600 text-white shadow-sm' : 'text-slate-300 hover:bg-slate-800'
+                subTab === 'circulation' ? 'bg-white text-amber-700 shadow-sm' : 'text-white hover:bg-white/10'
               }`}
             >
               Issue & Return
@@ -303,7 +303,7 @@ export default function LibrarianPage() {
             <button
               onClick={() => { setSubTab('books'); setActionMsg(null); }}
               className={`px-4 py-2 rounded-lg text-xs font-bold transition-colors ${
-                subTab === 'books' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-300 hover:bg-slate-800'
+                subTab === 'books' ? 'bg-white text-indigo-700 shadow-sm' : 'text-white hover:bg-white/10'
               }`}
             >
               Manage Books ({books.length})
@@ -311,7 +311,7 @@ export default function LibrarianPage() {
             <button
               onClick={() => { setSubTab('reservations'); setActionMsg(null); }}
               className={`px-4 py-2 rounded-lg text-xs font-bold transition-colors ${
-                subTab === 'reservations' ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-300 hover:bg-slate-800'
+                subTab === 'reservations' ? 'bg-white text-emerald-700 shadow-sm' : 'text-white hover:bg-white/10'
               }`}
             >
               Reservations ({reservations.filter((r) => r.status === 'waiting' || r.status === 'ready').length})

@@ -52,16 +52,16 @@ export default function AuthPage({ onSuccess }) {
   return (
     <div className="max-w-4xl mx-auto my-10 px-4 animate-fade-in">
       <div className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-2">
-        {/* Left Deep Dark-Mode Showcase Panel */}
-        <div className="relative overflow-hidden bg-gradient-to-br from-indigo-950 via-violet-900/90 to-slate-900 border-b md:border-b-0 md:border-r border-indigo-500/25 p-8 sm:p-10 text-white flex flex-col justify-between">
-          <div className="pointer-events-none absolute -top-16 -right-16 w-56 h-56 rounded-full bg-fuchsia-400/30 blur-2xl" />
-          <div className="pointer-events-none absolute -bottom-16 -left-16 w-56 h-56 rounded-full bg-cyan-400/25 blur-2xl" />
+        {/* Left Showcase Panel */}
+        <div className="relative overflow-hidden bg-gradient-to-br from-indigo-600 via-indigo-700 to-violet-700 p-8 sm:p-10 text-white flex flex-col justify-between">
+          <div className="pointer-events-none absolute -top-20 -right-20 w-56 h-56 rounded-full bg-white/10 blur-2xl" />
+          <div className="pointer-events-none absolute -bottom-20 -left-20 w-56 h-56 rounded-full bg-indigo-400/20 blur-2xl" />
 
           <div className="relative">
             <div className="w-12 h-12 bg-white/20 backdrop-blur-md border border-white/30 rounded-2xl flex items-center justify-center text-white font-extrabold text-2xl mb-6">
               SL
             </div>
-            <h1 className="text-3xl font-extrabold tracking-tight leading-tight mb-3">
+            <h1 className="text-3xl font-extrabold tracking-tight leading-tight mb-3 text-white">
               Smart Library Management System
             </h1>
             <p className="text-sm text-indigo-100 leading-relaxed">
@@ -70,15 +70,15 @@ export default function AuthPage({ onSuccess }) {
           </div>
 
           <div className="relative mt-8 space-y-2.5 text-xs font-semibold text-indigo-50">
-            <div className="flex items-center gap-2.5 bg-white/10 px-3.5 py-2.5 rounded-xl backdrop-blur-sm">
+            <div className="flex items-center gap-2.5 bg-white/10 border border-white/15 px-3.5 py-2.5 rounded-xl backdrop-blur-sm">
               <span>✨</span>
               <span>Conversational Smart Book Search</span>
             </div>
-            <div className="flex items-center gap-2.5 bg-white/10 px-3.5 py-2.5 rounded-xl backdrop-blur-sm">
+            <div className="flex items-center gap-2.5 bg-white/10 border border-white/15 px-3.5 py-2.5 rounded-xl backdrop-blur-sm">
               <span>💬</span>
               <span>Reader Reviews & Sentiment Insights</span>
             </div>
-            <div className="flex items-center gap-2.5 bg-white/10 px-3.5 py-2.5 rounded-xl backdrop-blur-sm">
+            <div className="flex items-center gap-2.5 bg-white/10 border border-white/15 px-3.5 py-2.5 rounded-xl backdrop-blur-sm">
               <span>📊</span>
               <span>Role-Isolated Student, Librarian & Admin Portals</span>
             </div>
@@ -105,21 +105,21 @@ export default function AuthPage({ onSuccess }) {
               <button
                 type="button"
                 onClick={() => handleDemoLogin('admin')}
-                className="px-2 py-2 bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:opacity-90 text-white text-xs font-bold rounded-xl transition-all shadow-sm text-center"
+                className="px-2 py-2 bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold rounded-xl transition-all shadow-sm text-center"
               >
                 Admin
               </button>
               <button
                 type="button"
                 onClick={() => handleDemoLogin('librarian')}
-                className="px-2 py-2 bg-gradient-to-r from-amber-500 to-orange-500 hover:opacity-90 text-white text-xs font-bold rounded-xl transition-all shadow-sm text-center"
+                className="px-2 py-2 bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold rounded-xl transition-all shadow-sm text-center"
               >
                 Librarian
               </button>
               <button
                 type="button"
                 onClick={() => handleDemoLogin('member')}
-                className="px-2 py-2 bg-gradient-to-r from-emerald-500 to-teal-500 hover:opacity-90 text-white text-xs font-bold rounded-xl transition-all shadow-sm text-center"
+                className="px-2 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition-all shadow-sm text-center"
               >
                 Student
               </button>
@@ -187,7 +187,7 @@ export default function AuthPage({ onSuccess }) {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 bg-gradient-to-r from-indigo-600 to-violet-600 hover:opacity-95 text-white font-extrabold rounded-xl shadow-md shadow-indigo-100 text-xs transition-all mt-2"
+              className="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-md shadow-indigo-100 text-xs transition-all mt-2"
             >
               {loading ? 'Authenticating...' : isRegister ? 'Create Account' : 'Sign In'}
             </button>
