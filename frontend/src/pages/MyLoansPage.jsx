@@ -111,6 +111,18 @@ export default function MyLoansPage() {
               Rs. {totalPendingFine.toFixed(2)}
             </span>
           </div>
+          {(() => {
+            const accruing = activeLoans.reduce((sum, l) => {
+              if (l.fine_amount || (l.status !== 'overdue' && new Date(l.due_date) >= new Date())) return sum;
+              const days = Math.max(0, Math.floor((new Date() - new Date(l.due_date)) / (1000 * 60 * 60 * 24)));
+              return sum + days * 2;
+            }, 0);
+            return accruing > 0 ? (
+              <span className="text-[11px] font-semibold text-rose-600 block mt-1">
+                + Est. Rs. {accruing.toFixed(2)} accruing (billed on return)
+              </span>
+            ) : null;
+          })()}
         </div>
       </div>
 
@@ -145,7 +157,20 @@ export default function MyLoansPage() {
                       </span>
                     </td>
                     <td className="py-3 px-4">
-                      {l.fine_amount ? `Rs. ${l.fine_amount.toFixed(2)}` : 'Rs. 0.00'}
+                      {l.fine_amount ? (
+                        `Rs. ${l.fine_amount.toFixed(2)}`
+                      ) : l.status === 'overdue' || (l.status === 'issued' && new Date(l.due_date) < new Date()) ? (
+                        (() => {
+                          const days = Math.max(0, Math.floor((new Date() - new Date(l.due_date)) / (1000 * 60 * 60 * 24)));
+                          return days > 0 ? (
+                            <span className="text-rose-600 font-semibold" title="Accruing at Rs. 2.00/day; billed to Fine Ledger on return">
+                              Est. Rs. {(days * 2).toFixed(2)} ({days}d)
+                            </span>
+                          ) : 'Rs. 0.00';
+                        })()
+                      ) : (
+                        'Rs. 0.00'
+                      )}
                     </td>
                   </tr>
                 ))}

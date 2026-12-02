@@ -20,11 +20,11 @@ This step-by-step walkthrough is designed for **2 to 3 students** presenting thi
 1. **Show the ER Diagram**:
    - Open [docs/er_diagram.md](er_diagram.md) or display the uploaded Chen ER Diagram.
    - **Say to Examiner**: 
-     > *"Our relational schema in MySQL 8 is fully normalized to 3NF across 8 tables: `CATEGORY`, `AUTHOR`, `BOOK`, `BOOK_AUTHOR` (M:N junction), `MEMBER`, `LOAN`, `FINE_PAYMENT`, and `REVIEW`. Every table enforces atomic attributes (1NF), zero partial dependencies (2NF), and zero transitive dependencies (3NF)."*
+     > *"Our relational schema in MySQL 8 is fully normalized to 3NF across 9 tables: `CATEGORY`, `AUTHOR`, `BOOK`, `BOOK_AUTHOR` (M:N junction), `MEMBER`, `LOAN`, `FINE_PAYMENT`, `REVIEW`, and `RESERVATION`. Every table enforces atomic attributes (1NF), zero partial dependencies (2NF), and zero transitive dependencies (3NF)."*
 2. **Explain Why We Integrated MongoDB (NoSQL)**:
    - Open [docs/nosql_vs_sql_tradeoffs.md](nosql_vs_sql_tradeoffs.md).
    - **Say to Examiner**:
-     > *"We intentionally separated structured transactional data from unstructured NLP data. MySQL guarantees ACID transactions for loans and money ledgers, while MongoDB provides schema flexibility for variable tag arrays in `book_metadata`, high-velocity append-only `search_logs`, and full-text sentiment commentary in `reviews_text` without bloating SQL buffer pools."*
+     > *"We intentionally separated structured transactional data from unstructured NLP and operational data. MySQL guarantees ACID transactions for loans, reservations, and money ledgers, while MongoDB provides 6 specialized collections (`book_metadata`, `reviews_text`, `search_logs`, `user_preferences`, `audit_logs`, and `notification_logs`) for flexible tag arrays, high-velocity search/audit logs, sentiment commentary, and hold notifications without bloating SQL buffer pools."*
 
 ---
 
@@ -66,11 +66,10 @@ This step-by-step walkthrough is designed for **2 to 3 students** presenting thi
 2. **Trigger Demonstration (Auto Inventory & Late Fine Calculation)**:
    - In the **Overdue Books View** table on the Librarian Console, find an overdue loan (e.g. Loan #6 for Aarav Sharma).
    - Show the examiner:
-     - Current days overdue: e.g. `+38 days`.
-     - Estimated fine: `Rs. 76.00`.
+     - Current days overdue (computed dynamically as `DATEDIFF(CURDATE(), due_date)`).
+     - Estimated fine formula: `Rs. 2 × number of days overdue` (for example, in the seed data Loan #4 had `due_date = 2026-09-15` and `return_date = 2026-09-20`, which is `5` days overdue -> `Rs. 2 × 5 = Rs. 10.00`).
    - Click **Return Book**.
-   - Show the success alert:
-     > `"Book returned successfully. Return was 38 days overdue. Late fine of Rs. 76.00 generated."`
+   - Show the success alert reporting the live days overdue and `Rs. 2 × number of days overdue` fine generated.
    - **Explain**:
      > *"Two triggers fired automatically: `trg_after_loan_update_increment_copies` incremented the available copies back into inventory, and `trg_after_loan_update_calculate_fine` computed days overdue times Rs. 2.00 and inserted a pending fine record into `FINE_PAYMENT`."*
 

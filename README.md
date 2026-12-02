@@ -45,7 +45,9 @@ A full-stack library management platform built on a **polyglot persistence archi
 ```text
 .
 ├── .env.example                        # Environment template (MySQL, MongoDB, JWT, business rules)
-├── docker-compose.yml                  # MySQL 8.0 & MongoDB 7.0 services with auto-init mounts
+├── .dockerignore                       # Docker build context exclusions
+├── docker-compose.yml                  # Full-stack 4-service Docker setup (MySQL, MongoDB, FastAPI, Nginx/React)
+├── package_for_submission.sh           # Creates clean DBMS_submission.zip archive
 ├── database/
 │   ├── schema.sql                      # 3NF DDL (9 tables, constraints, indexes)
 │   ├── seed_data.sql                   # Demo dataset (38 books, 18 authors, 16 members, 32 loans, 12 reservations)
@@ -53,11 +55,14 @@ A full-stack library management platform built on a **polyglot persistence archi
 │   ├── procedures.sql                  # expire_book_reservations, issue_book, return_book
 │   ├── views.sql                       # overdue_books_view, popular_books_view, member_loan_summary_view
 │   ├── mongo_setup.js                  # MongoDB collections, text/TTL indexes, and seed documents
+│   ├── verify_seed.sql                 # MySQL inventory & fine integrity checks
+│   ├── verify_mongo.js                 # MongoDB seed & collection parity checks
 │   ├── migrations/                     # Additive migrations & rollback scripts (001_add_reservations.sql)
 │   ├── sample_queries.sql              # Analytical SQL showcase queries
 │   ├── test_phase2.sql                 # SQL-level trigger/procedure verification script
-│   └── reset_demo.sh                   # Idempotent MySQL + MongoDB demo reset script
+│   └── reset_demo.sh                   # Idempotent MySQL + MongoDB reset script (--full supported)
 ├── backend/
+│   ├── Dockerfile                      # Python 3.12 + NLTK VADER + Uvicorn container image
 │   ├── requirements.txt                # FastAPI, SQLAlchemy, PyMongo, scikit-learn, NLTK, pytest
 │   ├── pytest.ini
 │   ├── app/
@@ -72,6 +77,8 @@ A full-stack library management platform built on a **polyglot persistence archi
 │       ├── test_api.py                 # Auth, RBAC, catalog, loans, fines, reviews, NLP tests
 │       └── test_reservations.py        # FIFO ordering, eligibility, expiry cascade, concurrency tests
 ├── frontend/
+│   ├── Dockerfile                      # Multi-stage Node 20 -> Nginx Alpine production image
+│   ├── nginx.conf                      # Static SPA serving + /api reverse proxy to backend
 │   ├── package.json
 │   ├── vite.config.js                  # Vite + Tailwind v4 + /api proxy to FastAPI
 │   └── src/
@@ -90,40 +97,54 @@ A full-stack library management platform built on a **polyglot persistence archi
 
 ---
 
-## Local Setup
+## Quick Start
 
-### Prerequisites
-- Docker & Docker Compose (or local MySQL 8.0 + MongoDB 7.0)
+### Option A: Full-Stack Docker (Recommended)
+Run all 4 services (`mysql`, `mongodb`, `backend`, `frontend`) with one command:
+```bash
+cp .env.example .env
+docker compose up -d --build
+```
+- **Web App (Nginx + React):** http://localhost:5173
+- **API Docs (Swagger UI):** http://localhost:8000/docs
+- **Health Check:** http://localhost:8000/health
+
+*(If local MySQL/MongoDB are already using ports `3306`/`27017`, override host ports cleanly:)*
+```bash
+DOCKER_MYSQL_PORT=3307 DOCKER_MONGO_PORT=27018 DOCKER_BACKEND_PORT=8001 DOCKER_FRONTEND_PORT=5174 docker compose up -d --build
+```
+
+---
+
+### Option B: Local Development
+
+#### Prerequisites
+- Local or Dockerized MySQL 8.0 + MongoDB 7.0
 - Python 3.11+
 - Node.js 18+
 
-### 1. Configure Environment Variables
+#### 1. Configure Environment Variables
 `backend/app/config.py` requires `MYSQL_PASSWORD`, `MONGODB_URI`, and `JWT_SECRET_KEY` from `.env`:
 ```bash
 cp .env.example .env
 ```
-Update `.env` if your local MySQL or MongoDB credentials differ from the Docker defaults.
 
-### 2. Start Databases
+#### 2. Start Databases (if using Docker only for DBs)
 ```bash
-docker compose up -d
+docker compose up -d mysql mongodb
 ```
-- **MySQL 8.0** (`127.0.0.1:3306`): Initializes `schema.sql`, `seed_data.sql`, `triggers.sql`, `procedures.sql`, and `views.sql`.
-- **MongoDB 7.0** (`127.0.0.1:27017`): Initializes collections, indexes, and seed documents via `mongo_setup.js`.
 
-### 3. Start the Backend API
+#### 3. Start the Backend API
 ```bash
 cd backend
 python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
+python -c "import nltk; nltk.download('vader_lexicon', quiet=True)"
 uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
-- API Docs (Swagger UI): http://127.0.0.1:8000/docs
-- ReDoc: http://127.0.0.1:8000/redoc
-- Health Check: http://127.0.0.1:8000/health
 
-### 4. Start the Frontend
+#### 4. Start the Frontend
 ```bash
 cd frontend
 npm install
@@ -169,3 +190,50 @@ All pre-seeded accounts use password `password123`:
 - [DBMS Concepts Mapping](docs/dbms_concepts_mapping.md)
 - [Demonstration Guide](docs/demonstration_guide.md)
 - [Viva Q&A Notes](docs/viva_qa_notes.md)
+
+---
+
+## Submitting the Project
+
+Create a clean submission archive (`DBMS_submission.zip`) that excludes `.env`, `backend/venv`, `frontend/node_modules`, `frontend/dist`, and caches while preserving `.env.example`:
+```bash
+./package_for_submission.sh
+```
+
+### Reinstalling on Another Computer
+1. Extract `DBMS_submission.zip` and `cd` into the project root.
+2. Copy the environment template and adjust credentials if needed:
+   ```bash
+   cp .env.example .env
+   ```
+3. Start MySQL 8.0 and MongoDB 7.0 (`docker compose up -d`).
+4. Set up the Python backend:
+   ```bash
+   cd backend
+   python3 -m venv venv
+   source venv/bin/activate
+   pip install -r requirements.txt
+   ```
+5. Set up the React frontend:
+   ```bash
+   cd ../frontend
+   npm install
+   ```
+
+---
+
+## Troubleshooting
+
+- **Resetting demo data (MySQL + MongoDB + verification):**
+  ```bash
+  ./database/reset_demo.sh
+  ```
+- **Full database reset (rebuilds all 9 MySQL tables via `schema.sql`, reloads seeds/triggers/procedures/views, resets MongoDB, and runs `verify_seed.sql` + `verify_mongo.js`):**
+  ```bash
+  ./database/reset_demo.sh --full
+  ```
+- **Running verification checks standalone:**
+  ```bash
+  mysql -h 127.0.0.1 -P 3306 -u "$MYSQL_USER" -p "$MYSQL_DATABASE" < database/verify_seed.sql
+  mongosh "$MONGODB_URI" --quiet --file database/verify_mongo.js
+  ```

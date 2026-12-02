@@ -1,17 +1,15 @@
-version: '3.8'
-
 services:
   mysql:
     image: mysql:8.0
     container_name: smart_library_mysql
     restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: rootpassword
-      MYSQL_DATABASE: smart_library_db
-      MYSQL_USER: library_user
-      MYSQL_PASSWORD: library_password
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-rootpassword}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-smart_library_db}
+      MYSQL_USER: ${MYSQL_USER:-library_user}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-library_password}
     ports:
-      - "3306:3306"
+      - "${DOCKER_MYSQL_PORT:-3306}:3306"
     volumes:
       - mysql_data:/var/lib/mysql
       - ./database/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
@@ -19,12 +17,13 @@ services:
       - ./database/triggers.sql:/docker-entrypoint-initdb.d/03_triggers.sql:ro
       - ./database/procedures.sql:/docker-entrypoint-initdb.d/04_procedures.sql:ro
       - ./database/views.sql:/docker-entrypoint-initdb.d/05_views.sql:ro
-    command: --default-authentication-plugin=mysql_native_password
+    command: --log-bin-trust-function-creators=1
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "library_user", "-plibrary_password"]
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p$$MYSQL_ROOT_PASSWORD"]
       interval: 10s
       timeout: 5s
-      retries: 5
+      retries: 10
+      start_period: 30s
     networks:
       - library_network
 
@@ -33,19 +32,65 @@ services:
     container_name: smart_library_mongo
     restart: unless-stopped
     environment:
-      MONGO_INITDB_ROOT_USERNAME: mongo_admin
-      MONGO_INITDB_ROOT_PASSWORD: mongo_password
-      MONGO_INITDB_DATABASE: smart_library_nosql
+      MONGO_INITDB_ROOT_USERNAME: ${MONGODB_USER:-mongo_admin}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGODB_PASSWORD:-mongo_password}
+      MONGO_INITDB_DATABASE: ${MONGODB_DATABASE:-smart_library_nosql}
     ports:
-      - "27017:27017"
+      - "${DOCKER_MONGO_PORT:-27017}:27017"
     volumes:
       - mongo_data:/data/db
       - ./database/mongo_setup.js:/docker-entrypoint-initdb.d/01_mongo_setup.js:ro
     healthcheck:
-      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    networks:
+      - library_network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: smart_library_backend
+    restart: unless-stopped
+    environment:
+      MYSQL_HOST: mysql
+      MYSQL_PORT: 3306
+      MYSQL_USER: ${MYSQL_USER:-library_user}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-library_password}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-smart_library_db}
+      MONGODB_URI: mongodb://${MONGODB_USER:-mongo_admin}:${MONGODB_PASSWORD:-mongo_password}@mongodb:27017/${MONGODB_DATABASE:-smart_library_nosql}?authSource=admin
+      MONGODB_DATABASE: ${MONGODB_DATABASE:-smart_library_nosql}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-college_dbms_lab_super_secret_jwt_key_2026_change_in_production}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
+    ports:
+      - "${DOCKER_BACKEND_PORT:-8000}:8000"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      mongodb:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
       interval: 10s
       timeout: 5s
       retries: 5
+    networks:
+      - library_network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: smart_library_frontend
+    restart: unless-stopped
+    ports:
+      - "${DOCKER_FRONTEND_PORT:-5173}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
     networks:
       - library_network
 

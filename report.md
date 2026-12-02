@@ -21,8 +21,8 @@ You asked to build a **"Smart Library Management System with NLP-Powered Search"
   * **Frontend:** React (Vite) with plain CSS or Tailwind.
   * **Infrastructure:** `docker-compose.yml` for MySQL + MongoDB.
 * **Database & Feature Scope:**
-  * **MySQL (3NF):** 8 tables (`Member`, `Book`, `Author`, `Book_Author`, `Category`, `Loan`, `Fine_Payment`, `Review`), constraints/indexes, triggers (Rs. 2/day late fine, `available_copies` auto-update), stored procedures (`issue_book`, `return_book`), 3 views (`overdue_books_view`, `member_loan_summary_view`, `popular_books_view`), 5+ showcase queries, and seed data (30+ books, 10+ members, 10+ authors).
-  * **MongoDB:** 4 collections (`reviews_text`, `search_logs`, `book_metadata`, `user_preferences`), indexes (including text index), seed data, and SQL vs. NoSQL rationale.
+  * **MySQL (3NF):** 9 tables (`Member`, `Book`, `Author`, `Book_Author`, `Category`, `Loan`, `Fine_Payment`, `Review`, `Reservation`), constraints/indexes, triggers (Rs. 2/day late fine, `available_copies` auto-update), stored procedures (`expire_book_reservations`, `issue_book`, `return_book`), 3 views (`overdue_books_view`, `member_loan_summary_view`, `popular_books_view`), 5+ showcase queries, and seed data (38 books, 16 members, 18 authors).
+  * **MongoDB:** 6 collections (`book_metadata`, `reviews_text`, `search_logs`, `user_preferences`, `audit_logs`, `notification_logs`), indexes (including text index), seed data, and SQL vs. NoSQL rationale.
   * **Frontend Pages:** Login/Register, Book Catalog with smart search, Book Detail (reviews + sentiment badge), My Loans & Fines, Recommendations, Librarian Panel (issue/return, manage books), Admin Dashboard with simple charts.
   * **Phase 7:** Testing, `README.md`, "DBMS Concepts Demonstrated" mapping, and Viva Q&A notes.
 

@@ -1,10 +1,15 @@
 -- ============================================================================
 -- SMART LIBRARY MANAGEMENT SYSTEM - SEED DATA (MySQL 8.0)
--- 8 Categories, 14 Authors, 32 Books, 12 Members, Initial Loans, Fines & Reviews
+-- 8 Categories, 18 Authors, 38 Books, 16 Members, Loans, Fines, Reviews & Reservations
 -- Passwords for all seeded members are 'password123' (bcrypt hashed)
 -- ============================================================================
 
 USE smart_library_db;
+
+-- Drop loan triggers before re-seeding so pre-calculated available_copies are not decremented twice
+DROP TRIGGER IF EXISTS trg_after_loan_insert_decrement_copies;
+DROP TRIGGER IF EXISTS trg_after_loan_update_increment_copies;
+DROP TRIGGER IF EXISTS trg_after_loan_update_calculate_fine;
 
 -- Make seed script re-runnable: reset all tables cleanly before inserting
 SET FOREIGN_KEY_CHECKS = 0;

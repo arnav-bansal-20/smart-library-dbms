@@ -280,6 +280,54 @@ db.book_metadata.insertMany([
     keywords: ["svd", "eigenvalues", "pca", "gradient descent", "math for ml"],
     tfidf_text: "mathematics for machine learning linear algebra analytic geometry matrix decomposition svd vector calculus probability continuous optimization pca",
     avg_sentiment: 0.83
+  },
+  {
+    _id: 33,
+    description: "Foundational software architecture book on domain-driven design, ubiquitous language, bounded contexts, aggregates, entities, value objects, and strategic design.",
+    tags: ["domain driven design", "software architecture", "ddd", "bounded context", "modeling"],
+    keywords: ["eric evans", "ubiquitous language", "aggregates", "domain model", "software design"],
+    tfidf_text: "domain driven design tackling complexity in the heart of software eric evans ddd ubiquitous language bounded contexts aggregates entities value objects software architecture",
+    avg_sentiment: 0.8750
+  },
+  {
+    _id: 34,
+    description: "Practical guide to deploying and managing containerized applications with Kubernetes containers, pods, deployments, services, ingress, and cluster operations.",
+    tags: ["kubernetes", "containers", "cloud native", "devops", "orchestration"],
+    keywords: ["kelsey hightower", "kubernetes containers", "pods", "deployments", "docker"],
+    tfidf_text: "kubernetes up and running kubernetes containers container orchestration pods deployments services ingress docker cloud native devops",
+    avg_sentiment: 0.8910
+  },
+  {
+    _id: 35,
+    description: "Step-by-step guide to building a large language model from scratch in PyTorch: tokenization, self-attention, GPT transformer blocks, pretraining, and instruction fine-tuning.",
+    tags: ["large language model", "llm", "transformers", "pytorch", "deep learning"],
+    keywords: ["sebastian raschka", "large language model from scratch", "attention", "gpt", "fine-tuning"],
+    tfidf_text: "build a large language model from scratch llm transformers gpt attention mechanism tokenization pretraining fine tuning pytorch deep learning",
+    avg_sentiment: 0.9020
+  },
+  {
+    _id: 36,
+    description: "Deep dive into SQL indexing and query optimization across MySQL and PostgreSQL: B-tree internals, composite indexes, execution plans, join algorithms, and pagination.",
+    tags: ["sql", "database performance", "indexing", "query optimization", "mysql"],
+    keywords: ["markus winand", "b-tree index", "execution plan", "explain", "sql tuning"],
+    tfidf_text: "sql performance explained indexing query optimization b-tree composite index execution plan explain join algorithms sql tuning mysql",
+    avg_sentiment: 0.7650
+  },
+  {
+    _id: 37,
+    description: "Practical engineering guide to secure software design: threat modeling, authentication, input validation, cryptography integration, and preventing common vulnerabilities.",
+    tags: ["software security", "secure design", "threat modeling", "appsec", "cybersecurity"],
+    keywords: ["secure software design", "threat modeling", "owasp", "authentication", "security"],
+    tfidf_text: "designing secure software secure software design threat modeling authentication authorization input validation owasp cryptography security engineering",
+    avg_sentiment: 0.7840
+  },
+  {
+    _id: 38,
+    description: "Hands-on guide to building ETL data pipelines, data lakes, batch and streaming workflows, and automated data quality checks with Python.",
+    tags: ["data engineering", "python", "etl", "data pipelines", "analytics"],
+    keywords: ["etl pipelines", "apache airflow", "data warehouse", "streaming", "python"],
+    tfidf_text: "data engineering with python etl pipelines data warehouse data lakes batch streaming workflows airflow data quality analytics",
+    avg_sentiment: 0.7420
   }
 ]);
 
@@ -489,6 +537,54 @@ db.reviews_text.insertMany([
     sentiment_score: 0.7269,
     sentiment_label: "positive",
     created_at: new Date("2026-11-24T19:15:00Z")
+  },
+  {
+    member_id: 13,
+    book_id: 33,
+    review_text: "Domain-Driven Design transformed how our team models complex business rules. Bounded contexts and ubiquitous language are timeless.",
+    sentiment_score: 0.8750,
+    sentiment_label: "positive",
+    created_at: new Date("2026-11-24T20:00:00Z")
+  },
+  {
+    member_id: 14,
+    book_id: 34,
+    review_text: "Clear, practical walkthrough of Kubernetes containers, pods, and deployments. Great hands-on reference for cloud labs.",
+    sentiment_score: 0.8910,
+    sentiment_label: "positive",
+    created_at: new Date("2026-11-25T10:30:00Z")
+  },
+  {
+    member_id: 15,
+    book_id: 35,
+    review_text: "Incredible step-by-step explanation of building a large language model from scratch. Implementing attention in PyTorch finally clicked!",
+    sentiment_score: 0.9020,
+    sentiment_label: "positive",
+    created_at: new Date("2026-11-25T15:45:00Z")
+  },
+  {
+    member_id: 16,
+    book_id: 36,
+    review_text: "Concise and eye-opening guide to SQL indexing and query execution plans. Immediately improved our slow database queries.",
+    sentiment_score: 0.7650,
+    sentiment_label: "positive",
+    created_at: new Date("2026-11-26T09:15:00Z")
+  },
+  {
+    member_id: 4,
+    book_id: 37,
+    review_text: "Very practical coverage of threat modeling and secure software design patterns without overwhelming jargon.",
+    sentiment_score: 0.7840,
+    sentiment_label: "positive",
+    created_at: new Date("2026-11-26T12:20:00Z")
+  },
+  {
+    member_id: 13,
+    book_id: 38,
+    review_text: "Solid introduction to Python ETL pipelines and data engineering workflows with realistic examples.",
+    sentiment_score: 0.7420,
+    sentiment_label: "positive",
+    created_at: new Date("2026-11-26T16:40:00Z")
   }
 ]);
 
@@ -710,6 +806,34 @@ db.user_preferences.insertMany([
     recently_viewed: [13, 14, 10],
     reading_history: [10],
     last_updated: new Date("2026-11-22T16:00:00Z")
+  },
+  {
+    _id: 13, // Neha Kulkarni
+    favorite_categories: ["Software Engineering", "Data Science & Mathematics"],
+    recently_viewed: [33, 38, 19],
+    reading_history: [33, 19, 34],
+    last_updated: new Date("2026-11-26T16:40:00Z")
+  },
+  {
+    _id: 14, // Vikram Joshi
+    favorite_categories: ["Web Development & Cloud", "Computer Networks & Security"],
+    recently_viewed: [34, 30, 19, 24],
+    reading_history: [34, 30, 19, 24],
+    last_updated: new Date("2026-11-25T10:30:00Z")
+  },
+  {
+    _id: 15, // Tanvi Desai
+    favorite_categories: ["Computer Science & AI", "Algorithms & Data Structures"],
+    recently_viewed: [35, 30, 19, 12],
+    reading_history: [35, 30, 19, 12],
+    last_updated: new Date("2026-11-25T15:45:00Z")
+  },
+  {
+    _id: 16, // Aditya Malhotra
+    favorite_categories: ["Database Systems", "Operating Systems"],
+    recently_viewed: [36, 24, 26, 33],
+    reading_history: [24, 26, 33],
+    last_updated: new Date("2026-11-26T09:15:00Z")
   }
 ]);
 
